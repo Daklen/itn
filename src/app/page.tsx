@@ -1,119 +1,89 @@
-
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { TutorCard } from '@/components/tutor-card';
 import { tutors } from '@/lib/data';
-import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
-import { ListFilter, Search } from 'lucide-react';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
-import { Slider } from '@/components/ui/slider';
-import {
-  Sidebar,
-  SidebarProvider,
-  SidebarTrigger,
-  SidebarContent,
-  SidebarHeader,
-  SidebarGroup,
-  SidebarTitle,
-  SidebarInset,
-} from '@/components/ui/sidebar';
+import { ArrowRight, BookOpen, CheckCircle, ShieldCheck } from 'lucide-react';
+import HowItWorks from '@/components/how-it-works';
 
 export default function Home() {
-  const [priceRange, setPriceRange] = React.useState([250]);
-  
-  const subjects = Array.from(new Set(tutors.flatMap(t => t.subjects)));
+  const featuredTutors = tutors.slice(0, 4);
 
   return (
-    <SidebarProvider>
-      <div className="relative flex min-h-screen">
-        <Sidebar className="w-80 border-r" collapsible="icon" variant="sidebar">
-          <SidebarContent className="p-4">
-            <SidebarHeader className="p-0">
-               <SidebarTitle className="text-2xl font-bold font-headline text-primary mb-4 flex items-center justify-between">
-                <span>Filter Tutors</span>
-                <SidebarTrigger className="md:hidden" />
-               </SidebarTitle>
-            </SidebarHeader>
-
-            <SidebarGroup>
-                <div className="space-y-6">
-                    <div>
-                        <h3 className="text-lg font-semibold mb-3">Subject</h3>
-                        <div className="relative">
-                            <Input placeholder="Search subjects..." className="pl-9" />
-                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        </div>
-                    </div>
-                     <div>
-                        <h3 className="text-lg font-semibold mb-4">Max Price</h3>
-                        <div className="flex items-center justify-between text-sm">
-                            <span>₪50</span>
-                             <span className="font-bold text-primary">₪{priceRange[0]}</span>
-                            <span>₪500+</span>
-                        </div>
-                        <Slider
-                            defaultValue={priceRange}
-                            onValueChange={setPriceRange}
-                            max={500}
-                            step={10}
-                            className="my-3"
-                        />
-                    </div>
-                </div>
-            </SidebarGroup>
-          </SidebarContent>
-        </Sidebar>
-        
-        <SidebarInset>
-           <div className="container mx-auto py-8 px-4 sm:px-6 lg:px-8">
-             <div className="flex items-center justify-between mb-8">
-                <div>
-                  <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary tracking-tight">
-                    Find Your Perfect Tutor
+    <div className="flex flex-col min-h-dvh">
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="w-full py-20 md:py-32 lg:py-40 bg-primary text-primary-foreground">
+          <div className="container px-4 md:px-6">
+            <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
+              <div className="flex flex-col justify-center space-y-4">
+                <div className="space-y-2">
+                  <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
+                    Unlock Your Potential with the Perfect Tutor
                   </h1>
-                  <p className="mt-2 text-lg text-foreground/80">
-                    Showing {tutors.length} available tutors
+                  <p className="max-w-[600px] text-primary-foreground/80 md:text-xl">
+                    ITN connects you with expert tutors across any subject. Math, music, languages, and more – find your ideal match and start learning today.
                   </p>
                 </div>
-                <div className="flex items-center gap-4">
-                  <div className="hidden md:flex items-center gap-2">
-                    <Select defaultValue="rating">
-                      <SelectTrigger className="w-[180px]">
-                        <SelectValue placeholder="Sort by" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="rating">Popularity</SelectItem>
-                        <SelectItem value="price-asc">Price: Low to High</SelectItem>
-                        <SelectItem value="price-desc">Price: High to Low</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                   <SidebarTrigger className="hidden md:flex"/>
-                   <Button variant="outline" className="md:hidden">
-                       <ListFilter className="mr-2 h-4 w-4"/>
-                       Filters
-                   </Button>
+                <div className="flex flex-col gap-2 min-[400px]:flex-row">
+                  <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                    <Link href="/dashboard">
+                      Find a Tutor
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                    </Link>
+                  </Button>
+                  <Button asChild size="lg" variant="secondary" className="bg-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/30">
+                     <Link href="/dashboard/tutor-application">
+                      Become a Tutor
+                    </Link>
+                  </Button>
                 </div>
-             </div>
-      
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-              {tutors.map((tutor) => (
+              </div>
+               <img
+                src="https://placehold.co/600x400.png"
+                width="600"
+                height="400"
+                alt="Hero"
+                className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
+                data-ai-hint="student learning"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Featured Tutors Section */}
+        <section id="featured" className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline text-primary">Featured Tutors</h2>
+                <p className="max-w-[900px] text-foreground/80 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  Meet some of our top-rated tutors, ready to help you achieve your learning goals.
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
+              {featuredTutors.map((tutor) => (
                 <TutorCard key={tutor.id} tutor={tutor} />
               ))}
             </div>
+             <div className="text-center mt-12">
+                <Button asChild size="lg" variant="outline">
+                    <Link href="/dashboard">
+                        View All Tutors
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
+            </div>
           </div>
-        </SidebarInset>
-      </div>
-    </SidebarProvider>
+        </section>
+
+        {/* How It Works Section */}
+        <HowItWorks />
+
+      </main>
+    </div>
   );
 }
