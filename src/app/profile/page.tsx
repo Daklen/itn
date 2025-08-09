@@ -37,8 +37,8 @@ export default function ProfilePage() {
     defaultValues: {
       name: "Alex Doe",
       email: "alex.doe@example.com",
-      headline: "Aspiring Full-Stack Developer",
-      bio: "I'm a computer science student passionate about web technologies and looking to improve my skills in React and Node.js.",
+      headline: "Aspiring Guitarist",
+      bio: "I'm a music student passionate about classic rock and looking to improve my skills on the acoustic guitar.",
     },
     mode: "onChange",
   });
@@ -127,7 +127,7 @@ export default function ProfilePage() {
                   <FormItem>
                     <FormLabel>Headline</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g., Senior Software Engineer" {...field} />
+                      <Input placeholder="e.g., Professional Musician" {...field} />
                     </FormControl>
                     <FormDescription>A short, catchy title that appears on your profile.</FormDescription>
                     <FormMessage />

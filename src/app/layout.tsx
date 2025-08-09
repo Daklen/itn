@@ -5,8 +5,8 @@ import Header from '@/components/layout/header';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'ITNutor - Find Your Perfect Tech Tutor',
-  description: 'A platform to connect with expert IT tutors for personalized learning.',
+  title: 'ITN - Find Your Perfect Tutor',
+  description: 'A platform to connect with expert tutors for personalized learning in any subject.',
   icons: {
     icon: '/favicon.ico',
   },

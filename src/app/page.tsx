@@ -17,10 +17,10 @@ export default function Home() {
     <div className="container mx-auto py-8 px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-6xl font-bold font-headline text-primary tracking-tight">
-          Find Your Perfect Tech Tutor
+          Find Your Perfect Tutor
         </h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-foreground/80">
-          Connect with experienced IT professionals for one-on-one lessons tailored to your needs.
+          Connect with experienced tutors for one-on-one lessons tailored to your needs.
         </p>
       </div>
 
@@ -34,7 +34,7 @@ export default function Home() {
               >
                 Subject
               </label>
-              <Input id="subject" placeholder="e.g. React, Python, AWS..." className="text-base"/>
+              <Input id="subject" placeholder="e.g. Math, English, Guitar..." className="text-base"/>
             </div>
             <div>
               <label

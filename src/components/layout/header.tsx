@@ -26,7 +26,7 @@ export default function Header() {
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <BookOpenCheck className="h-7 w-7 text-primary" />
           <span className="font-bold font-headline text-2xl text-primary">
-            ITNutor
+            ITN
           </span>
         </Link>
         <nav className="hidden md:flex items-center space-x-6 text-base font-medium">
