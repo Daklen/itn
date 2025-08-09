@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { StarRating } from '@/components/star-rating';
-import { Calendar, Clock, DollarSign, BookOpen } from 'lucide-react';
+import { Calendar, Clock, BookOpen } from 'lucide-react';
 import FeedbackSection from '@/components/feedback-section';
 
 export async function generateStaticParams() {
@@ -14,7 +14,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function TutorDetailPage({ params }: { params: { id: string } }) {
+export default function TutorDetailPage({ params }: { params: { id:string } }) {
   const tutor = tutors.find((t) => t.id === params.id);
 
   if (!tutor) {
@@ -39,8 +39,8 @@ export default function TutorDetailPage({ params }: { params: { id: string } }) 
                     <span className="text-muted-foreground text-sm">({tutor.reviewsCount} reviews)</span>
                   </div>
                   <div className="flex items-center gap-2 text-lg font-semibold text-primary">
-                    <DollarSign className="h-5 w-5" />
-                    <span>{tutor.pricePerHour} / hour</span>
+                    <span className="text-2xl">₪{tutor.pricePerHour}</span>
+                    <span>/ hour</span>
                   </div>
                 </div>
               </div>

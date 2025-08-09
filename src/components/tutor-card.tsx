@@ -31,7 +31,7 @@ export function TutorCard({ tutor }: TutorCardProps) {
         </div>
       </CardHeader>
       <CardContent className="p-4 flex-grow flex flex-col">
-        <p className="text-sm text-primary font-semibold mb-1">${tutor.pricePerHour}/hr</p>
+        <p className="text-sm text-primary font-semibold mb-1">₪{tutor.pricePerHour}/hr</p>
         <CardTitle className="font-headline text-xl mb-2">{tutor.name}</CardTitle>
         <p className="text-sm text-muted-foreground mb-4 flex-grow">
           {tutor.headline}
